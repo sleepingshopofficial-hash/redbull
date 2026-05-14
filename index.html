@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scroll Animation - Frame Sequence</title>
+    <link rel="stylesheet" href="style.css">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Geist:wght@400;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<title>RED BULL | UNLOCK LIMITLESS ENERGY</title>
+<style>
+        body {
+            background-color: #050505;
+            color: #e5e2e3;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(18, 18, 20, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(179, 197, 255, 0.15);
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px -5px #0066FF;
+        }
+        .edge-light-bottom {
+            border-bottom: 1px solid rgba(0, 102, 255, 0.3);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.2), transparent);
+            background-size: 200% 100%;
+        }
+        .hud-border {
+            border-left: 2px solid #b3c5ff;
+            padding-left: 16px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#b3c5ff",
+                        "secondary-container": "#d70009",
+                        "on-surface": "#e5e2e3",
+                        "surface-dim": "#131314",
+                        "outline-variant": "#424656",
+                        "on-primary": "#002b75",
+                        "inverse-on-surface": "#313031",
+                        "on-tertiary": "#3d2f00",
+                        "surface-variant": "#353436",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "surface-tint": "#b3c5ff",
+                        "tertiary-fixed": "#ffe08b",
+                        "on-error": "#690005",
+                        "surface-container": "#201f20",
+                        "on-tertiary-fixed-variant": "#584400",
+                        "on-primary-fixed": "#001849",
+                        "inverse-surface": "#e5e2e3",
+                        "inverse-primary": "#0054d6",
+                        "primary-container": "#0066ff",
+                        "secondary-fixed-dim": "#ffb4a9",
+                        "on-background": "#e5e2e3",
+                        "surface-container-lowest": "#0e0e0f",
+                        "surface-container-highest": "#353436",
+                        "secondary": "#ffb4a9",
+                        "on-primary-container": "#f8f7ff",
+                        "surface-container-high": "#2a2a2b",
+                        "on-secondary": "#690002",
+                        "tertiary": "#f1c100",
+                        "tertiary-container": "#d1a600",
+                        "primary-fixed": "#dae1ff",
+                        "error": "#ffb4ab",
+                        "secondary-fixed": "#ffdad5",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-container": "#4f3e00",
+                        "tertiary-fixed-dim": "#f1c100",
+                        "surface": "#131314",
+                        "error-container": "#93000a",
+                        "on-secondary-container": "#ffe7e3",
+                        "on-surface-variant": "#c2c6d8",
+                        "background": "#131314",
+                        "on-secondary-fixed-variant": "#930004",
+                        "surface-bright": "#3a393a",
+                        "on-tertiary-fixed": "#241a00",
+                        "outline": "#8c90a1",
+                        "primary": "#b3c5ff",
+                        "surface-container-low": "#1c1b1c",
+                        "on-secondary-fixed": "#410001"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "unit-lg": "32px",
+                        "margin-desktop": "80px",
+                        "unit-xs": "4px",
+                        "unit-xl": "64px",
+                        "unit-md": "16px",
+                        "unit-sm": "8px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg": ["Sora"],
+                        "headline-lg-mobile": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "body-md": ["Geist"],
+                        "display-xl": ["Sora"],
+                        "body-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-xl": ["80px", {"lineHeight": "88px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body>
+    <!-- The canvas will be fixed to the viewport -->
+    <canvas id="scroll-canvas"></canvas>
+
+    <!-- Invisible spacer to enable scrolling -->
+    <div id="scroll-spacer"></div>
+
+
+    <!-- Added UI Sections -->
+    <div class="relative z-10 bg-background text-on-surface pt-10">
+<!-- Product Showcase -->
+<section class="py-unit-xl px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+<div class="mb-unit-xl">
+<h2 class="font-display-xl text-headline-lg text-on-surface uppercase mb-unit-xs">The Arsenal</h2>
+<div class="w-24 h-1 bg-primary-container"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="glass-card p-unit-md group cursor-pointer hover:border-primary transition-all duration-500 overflow-hidden relative">
+<div class="absolute top-0 right-0 p-unit-xs bg-primary-container font-label-sm text-[10px] text-on-primary-container font-bold uppercase tracking-widest">Iconic</div>
+<img class="w-full h-64 object-contain mb-unit-md group-hover:scale-110 transition-transform duration-700" data-alt="A macro shot of a classic Red Bull can with heavy condensation and water droplets reflecting neon blue lights. The background is a dark, cinematic studio setting with a futuristic sports-tech atmosphere and sharp edge lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAWRCw0lAzX_79D4KZD82vlo1OWCF9dF1czABQx9_K9HaGcMpt_cbcy_itKkv4oZzstEM6yyYTNiZfvS8rYwJ_YzW4Z_85ljgR2s0h_17kycgPX17tFgoBBBIh7bFs6tygnm6drwW4Dqb6DHR-sjYv20qPKIJt6BfXpD40sKN3GK5xC_aM5LXJsjgJgZOXKgYVuwTvPQBmnc1sYfUpGxKrsQnEydNrNU7GhM5C6VuyATkSHxBJITPxLXrET7PLZx3fBWIusN3WTxoc"/>
+<h3 class="font-headline-md text-headline-md text-on-surface uppercase mb-unit-xs">Original</h3>
+<p class="font-body-md text-on-surface-variant text-sm mb-unit-md">Vitalizes Body and Mind® with the classic taste.</p>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-primary">250 ML</span>
+<button class="bg-primary text-on-primary px-unit-md py-unit-xs font-label-sm uppercase font-bold rounded-sm group-hover:bg-primary-container transition-colors">Fuel Up</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-card p-unit-md group cursor-pointer hover:border-primary transition-all duration-500 overflow-hidden relative">
+<img class="w-full h-64 object-contain mb-unit-md group-hover:scale-110 transition-transform duration-700" data-alt="A sleek Red Bull Sugarfree can in a dark, aerospace-inspired environment. The scene is illuminated by cold cyan lights that create a clinical, high-tech performance vibe. The metallic surface of the can has a matte finish with precise highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjL7iccTez_mOKDHyWqefQCG1ECMGLv5oZB60Faw5o8Prk97mnqk0zU2DSKV2VOTVLTRrmLw1wvLk4MHNHEe0uPm5aPlUe2wELssEBuOkVilPLWFG99prcRq5zn5DT22rmlesHxusnc-Umjst_0cN4COaUvt1fV0cIKQKd3DHJKbuGe3aYX6F8k1p2gO4oz8Acmx3k5yQW9yRTMFDgyqUZGaEFz27Ft2BMTCQYnyGStp1FL8mBHho9ILYsc3_bWliVpqYUQfysBvsU"/>
+<h3 class="font-headline-md text-headline-md text-on-surface uppercase mb-unit-xs">Sugar Free</h3>
+<p class="font-body-md text-on-surface-variant text-sm mb-unit-md">All the wings, none of the sugar. Pure performance focus.</p>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-primary">250 ML</span>
+<button class="bg-primary text-on-primary px-unit-md py-unit-xs font-label-sm uppercase font-bold rounded-sm group-hover:bg-primary-container transition-colors">Fuel Up</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-card p-unit-md group cursor-pointer hover:border-primary transition-all duration-500 overflow-hidden relative">
+<img class="w-full h-64 object-contain mb-unit-md group-hover:scale-110 transition-transform duration-700" data-alt="A Red Bull Zero can positioned as a technical instrument in a dark laboratory setting. Electric blue laser lines intersect in the background, creating a grid-like HUD effect. The lighting is low-key with sharp, vibrant blue rim lights on the can." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNiROVaMHE0fhO3KB1OtSqgCWw63dZAw7iAg2Erx55-JYkmz9Rh3wWdT7DG77bk3jhWUs2ffAebzQiRiSqGiw63sQBQglWBpXvd6tYCcLO0u04XiFBORfpQJb9Yt6bSECKqCwpvpntj-8Bhh1BJF8oSi93Q03yH4fdh-fDEA2BvCqi6vFw-kvaf5WpLDNAC1v4ZPoJF0yF4XnU-z11ehSS9KTwJRrUSkLdUrmqVZtimvu35WcvApihxKDmcIgjSLNMRFmVEFiSZCza"/>
+<h3 class="font-headline-md text-headline-md text-on-surface uppercase mb-unit-xs">Zero</h3>
+<p class="font-body-md text-on-surface-variant text-sm mb-unit-md">For those who want zero calories and maximum ambition.</p>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-primary">250 ML</span>
+<button class="bg-primary text-on-primary px-unit-md py-unit-xs font-label-sm uppercase font-bold rounded-sm group-hover:bg-primary-container transition-colors">Fuel Up</button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="glass-card p-unit-md group cursor-pointer hover:border-primary transition-all duration-500 overflow-hidden relative">
+<div class="absolute top-0 right-0 p-unit-xs bg-tertiary-container font-label-sm text-[10px] text-on-tertiary-container font-bold uppercase tracking-widest">Edition</div>
+<img class="w-full h-64 object-contain mb-unit-md group-hover:scale-110 transition-transform duration-700" data-alt="A vibrant yellow Red Bull Tropical Edition can standing against a high-contrast dark tropical jungle background. The lighting is cinematic with golden hour highlights and deep shadows, emphasizing the luxury sports-tech aesthetic of the brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzXOTweI2d_gxHYqn3hFkXPGNfrWy7O8gutmz9qOvSUxY3oG_U-jP7UUttlACOsvihdV4K0WZ8OXtumSnezsz1Oux8TV6TLtCQatG9cc_1FBSlUbcb76fSas43KKw412XiZ-zOGfDreM7ELPa_xq2g_QfJFmkgFURAas1z2yVgdl6bbN4FgtEF7mg73YrnXtpvrzwLRWZGuCHqu0QGTFdYDcWbyIAjW6lcYZvvZwkjZxcU63ijRtPzHmPgr3MojJRcD9g3N_XsDlm6"/>
+<h3 class="font-headline-md text-headline-md text-on-surface uppercase mb-unit-xs">Tropical</h3>
+<p class="font-body-md text-on-surface-variant text-sm mb-unit-md">The taste of tropical fruits. Summer performance, all year.</p>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-primary">250 ML</span>
+<button class="bg-primary text-on-primary px-unit-md py-unit-xs font-label-sm uppercase font-bold rounded-sm group-hover:bg-primary-container transition-colors">Fuel Up</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Athlete Energy Section -->
+<section class="bg-surface-container py-unit-xl relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200%] h-[200%] border-[40px] border-primary rounded-full"></div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-12 gap-gutter relative z-10">
+<div class="col-span-12 lg:col-span-5 flex flex-col justify-center">
+<div class="hud-border mb-unit-md">
+<span class="font-label-sm text-label-sm uppercase text-primary tracking-[0.3em]">Elite Performance</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface uppercase mb-unit-md">Energy for every obsession</h2>
+<p class="font-body-lg text-on-surface-variant mb-unit-lg">From the 12th lap of a Formula race to the final match in a global gaming tournament. We provide the fuel that keeps the world's best athletes on the edge of innovation.</p>
+<ul class="space-y-unit-md">
+<li class="flex items-center gap-unit-md group cursor-pointer">
+<div class="w-12 h-12 bg-surface-container-highest flex items-center justify-center border border-outline-variant group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary">speed</span>
+</div>
+<div>
+<span class="font-headline-md text-headline-md uppercase text-on-surface block">Motorsports</span>
+<span class="font-label-sm text-on-surface-variant uppercase text-[10px]">Precision at 200MPH</span>
+</div>
+</li>
+<li class="flex items-center gap-unit-md group cursor-pointer">
+<div class="w-12 h-12 bg-surface-container-highest flex items-center justify-center border border-outline-variant group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary">sports_esports</span>
+</div>
+<div>
+<span class="font-headline-md text-headline-md uppercase text-on-surface block">Pro Gaming</span>
+<span class="font-label-sm text-on-surface-variant uppercase text-[10px]">Milliseconds Matter</span>
+</div>
+</li>
+</ul>
+</div>
+<div class="col-span-12 lg:col-span-7 grid grid-cols-2 gap-unit-md pt-unit-lg">
+<div class="space-y-unit-md">
+<div class="relative overflow-hidden group aspect-[4/5]">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A cinematic, high-speed shot of a skateboarder mid-air in an urban concrete environment during blue hour. The lighting is aggressive and high-contrast, with motion blur on the background but sharp detail on the athlete. Deep blacks and electric blue accents dominate the scene." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCf6w8d49qFxy1nNPDAcfoyu038j7ssmfxKSq_wwZ4HdYGEyJtZMwp4EP4P6m4k8lHbwFnax5ehakrNxd8JUHUAsJNAlUMU4QPf-CjjWRc8zrgJqhK8C1GSsivm95bDsQN5s061hSMw8PDAYyHgGib65iHBi0JbnK9DkDtEMV_B4aYkofz5ZFM-BCwpWxFBDuGIK0gN9JLjKFIGVL99wd8MBKb9QG_KnOcZjBsVp45jfksUxHiEiWQLG1WFSxpZT-cIUCX5_ThMYjKm"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 font-headline-md text-headline-md uppercase">Extreme</div>
+</div>
+<div class="relative overflow-hidden group aspect-square">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A professional gamer focused in a dark room illuminated by neon blue and red lights from high-end equipment. The atmosphere is intense and high-stakes, with smoke effects and sharp rim lighting on the gamer's silhouette. Aerospace engineering aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdIgg3JKM-LeCHqGXopk3FQ_1_ZNStC3zuQ35HEDTehsd9CpHQZuoqS1FOeLlWy3V2bArWfQ1GblgqeLfFjZC2hquYaq0pIeD5X-Kz1gxB0WoOif4ETUcBvv0431Dpo0vDV2CCXYVCs0e9oB0eyaWveqy-pmulb-piu4rz-pKIQmcItWSTl9xHh-nxf6aYaR9D5sYOoHeYjBZ9SziW_ZiaN9-NqqTcOesmhZQ5zLRhFvB2pI9WUK7boJq_UUJg_J6klpbrvP8ZrdWu"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 font-headline-md text-headline-md uppercase">Focus</div>
+</div>
+</div>
+<div class="space-y-unit-md pt-unit-xl">
+<div class="relative overflow-hidden group aspect-square">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A swimmer breaking the water's surface with explosive power. The lighting is cinematic, capturing every droplet of water like glowing diamonds against a dark charcoal pool background. Electric blue edge lighting creates a high-performance tech feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw2Cx4GDB1dOiBJMSTaYX-G4PuFZcxtAKcNgbqM9K2QSSqHPTpg07JsnXivYHW9dOrau0rzt06zNDdtl6I9qMstfKyDx5_Qgmevl-o0h8cWVjHjQGZPxxGPe4TXpH7ZtVTOcQpVzP3Wfzhniqd_FsX2aNjwNPUSNA02fDb_P0de-shvupSS8IPBolbHr4C3n9BF75pZAvyjC_sWHame9YDcKYuri_W3wlAQJ8nX6xiF5f1SkuGotx1fye2er0YRZQ42EFJZXPb7A6G"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 font-headline-md text-headline-md uppercase">Stamina</div>
+</div>
+<div class="relative overflow-hidden group aspect-[4/5]">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A Formula 1 car racing through a tunnel with light trails and high-speed motion effects. The lighting is dramatic, highlighting the aerodynamic carbon fiber body with neon blue reflections. The mood is fast-paced and technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU0sq9k4DpRGhcn0mcffYlLIXp4pIoZJG0DFKXbwsin9tonymNAfDqM7Hn3t-VIRzrGU6aZfuUxhye9QeOrwLX3NHbdL7xHEVqGxCfaPKcvc9p79GaczqDfYMsP2YZ-UYPNGI8NN4wLu57hWQ5vNYzvwzVnW996Du3Ez81Vl3O3J7uwC77pxQTW-vJXHYEOrW9XhDnWEV7lFtobLEusifDS-kPM0w6vzT7f-CZTB_hnAu0gZHc6BFoKs9YcIOXav2SonGe5jueyfzm"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 font-headline-md text-headline-md uppercase">Precision</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Performance Stats -->
+<section class="py-unit-xl px-margin-desktop bg-surface">
+<div class="max-w-container-max mx-auto grid grid-cols-2 lg:grid-cols-4 gap-gutter text-center">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-[48px] mb-unit-sm" data-weight="fill">military_tech</span>
+<div class="font-display-xl text-headline-lg text-on-surface">+35M</div>
+<div class="font-label-sm text-on-surface-variant uppercase tracking-widest">Athletes Inspired</div>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-[48px] mb-unit-sm" data-weight="fill">public</span>
+<div class="font-display-xl text-headline-lg text-on-surface">170+</div>
+<div class="font-label-sm text-on-surface-variant uppercase tracking-widest">Countries</div>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-[48px] mb-unit-sm" data-weight="fill">inventory_2</span>
+<div class="font-display-xl text-headline-lg text-on-surface">12B+</div>
+<div class="font-label-sm text-on-surface-variant uppercase tracking-widest">Cans Sold</div>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-[48px] mb-unit-sm" data-weight="fill">all_inclusive</span>
+<div class="font-display-xl text-headline-lg text-on-surface">∞</div>
+<div class="font-label-sm text-on-surface-variant uppercase tracking-widest">Possibilities</div>
+</div>
+</div>
+</section>
+<!-- Events Section -->
+<section class="py-unit-xl bg-surface-container-lowest overflow-hidden">
+<div class="px-margin-desktop max-w-container-max mx-auto mb-unit-lg flex justify-between items-end">
+<div>
+<h2 class="font-display-xl text-headline-lg text-on-surface uppercase mb-unit-xs">World of RED BULL</h2>
+<div class="w-24 h-1 bg-primary-container"></div>
+</div>
+<div class="flex gap-unit-sm">
+<button class="w-12 h-12 flex items-center justify-center border border-outline-variant hover:border-primary transition-colors group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">arrow_back</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center border border-outline-variant hover:border-primary transition-colors group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="flex gap-gutter px-margin-desktop overflow-x-auto pb-unit-lg snap-x no-scrollbar">
+<!-- Event 1 -->
+<div class="min-w-[400px] snap-center group cursor-pointer">
+<div class="aspect-video overflow-hidden mb-unit-sm border-l-2 border-primary">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A wide cinematic shot of a Red Bull Air Race with multiple specialized aircraft flying through giant inflatable pylons over a clear blue bay. The image has a professional broadcast quality with high-octane energy and sharp sunlight reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBIGBLK43d2toq7XKKzxEuO5FN1cQFlq3B86jTcyT3vbAzSdWfcA_yKmfp15WsfZh9-ld4MdaXjj5elKenPdwebjHV47gdH0g5hJkwi9zSKp4RD0J1DBrZt46HGDODdquEbe3J14OWGH6DLF4Az3epo-QknxF3nt4VzZEhC75FuCCrTJc9WVoVBNSWqWr5DpWeTZPz0K6IDxLXCQLsTxcOSY-PZckByO98CCYYQg5lbDHXx12DvBI0hiIHK2du-gpRrqm196FfPRbc"/>
+</div>
+<div class="font-label-sm text-primary mb-unit-xs">AERIAL PERFORMANCE</div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface group-hover:text-primary transition-colors">Air Race World Championship</h3>
+</div>
+<!-- Event 2 -->
+<div class="min-w-[400px] snap-center group cursor-pointer">
+<div class="aspect-video overflow-hidden mb-unit-sm border-l-2 border-secondary-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A massive eSports arena filled with thousands of fans, illuminated by vibrant cyan and magenta stage lighting. Large screens display high-action gameplay while pro gamers sit in ergonomic chairs at the center stage. Cinematic sports-tech atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVejTJapIO9Aih9vm6BQuEdyrTF6QaOI2cx72FHwQjPvqCKvTJK6d4V9kTp22kI6yoefKJ32j1BQioZP44xyEx44xz0hns-oM_xJ8MvmgcIhOlHXLwK2x3JXmhnxLuVL-7GCudNXIERecR9Rhe96aEZihioZoSKmuKNH7PyhXRNok1L0VKXKdbEDwCTvltFB1OACX8Gc0iZpeTJNk9m2TDNNcYEMVgW-As_0wPB5AsngnpRMWAsPjbhAHfumxmLU1L_v8QTHhEbses"/>
+</div>
+<div class="font-label-sm text-primary mb-unit-xs">GLOBAL ESPORTS</div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface group-hover:text-primary transition-colors">Red Bull Wololo: Legacy</h3>
+</div>
+<!-- Event 3 -->
+<div class="min-w-[400px] snap-center group cursor-pointer">
+<div class="aspect-video overflow-hidden mb-unit-sm border-l-2 border-tertiary">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A heart-pounding moment of a cliff diver suspended in mid-air against a backdrop of ancient stone cliffs and deep azure water. The lighting is dramatic, capturing the peak of human effort and focus in a wild natural setting. High contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgblxeLSpy7dXwzEosu4W2JaJCVCFNpdKgmQs7-TqirLGbKtWFzfOMoxUqugDjzi-h10CF1zJaQErdQ99yqYOmbQ3SLi3V-gxM9WD1BGldNqerWPEZ5sQ88mEXx3V_7-vywPBMTx2swAiqbKnvwNIQ4yxgG7xFW9w5CAfK5Y-2gPeYeypKIKZpzKa12mnRQGtt9EcwA5FlgbkKUXVWxl_r6ioLg8muIRuEvUH4HTJLWjJrtHPLuoN6CB7EaL2U5j1eEVcnbvky7nVY"/>
+</div>
+<div class="font-label-sm text-primary mb-unit-xs">HUMAN POTENTIAL</div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface group-hover:text-primary transition-colors">Cliff Diving World Series</h3>
+</div>
+</div>
+</section>
+<!-- Massive CTA Section -->
+<section class="relative py-unit-xl overflow-hidden bg-[#050505]">
+<!-- Animated Background Particles Simulation -->
+<div class="absolute inset-0 opacity-40">
+<div class="absolute top-10 left-10 w-2 h-2 bg-primary rounded-full blur-[2px]"></div>
+<div class="absolute top-1/2 left-1/4 w-3 h-3 bg-primary rounded-full blur-[3px]"></div>
+<div class="absolute bottom-1/4 right-1/3 w-2 h-2 bg-secondary-container rounded-full blur-[2px]"></div>
+<div class="absolute top-1/3 right-10 w-1 h-1 bg-white rounded-full blur-[1px]"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-margin-desktop text-center py-unit-xl">
+<h2 class="font-display-xl text-[64px] md:text-display-xl text-on-surface uppercase mb-unit-md leading-none max-w-4xl mx-auto">
+                Your next limit <br/><span class="text-secondary-container">doesn't exist.</span>
+</h2>
+<p class="font-body-lg text-on-surface-variant mb-unit-xl max-w-2xl mx-auto">
+                Ready to push past the ordinary? Join the community of dreamers, achievers, and barrier-breakers.
+            </p>
+<button class="bg-secondary-container text-on-surface px-unit-xl py-unit-lg font-headline-md text-headline-md font-extrabold uppercase rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_40px_rgba(215,0,9,0.3)] border-4 border-white/10">
+                Join the movement
+            </button>
+</div>
+<!-- Bottom Edge Glow -->
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-1 bg-gradient-to-r from-transparent via-primary to-transparent blur-sm"></div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-unit-xl bg-surface-container-lowest border-t border-outline-variant/30 px-margin-desktop">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-gutter">
+<div class="flex flex-col gap-unit-md">
+<div class="font-headline-md text-headline-md font-black text-on-surface uppercase">RED BULL</div>
+<div class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">© 2024 RED BULL. ALL RIGHTS RESERVED.</div>
+</div>
+<div class="flex flex-wrap gap-unit-lg">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Terms of Use</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Contact</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Jobs</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Legal</a>
+</div>
+<div class="flex items-center gap-unit-md">
+<div class="flex gap-unit-sm">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">language</span>
+<span class="font-label-sm text-label-sm uppercase">English</span>
+</div>
+<div class="w-10 h-10 border border-outline-variant flex items-center justify-center hover:bg-primary-container hover:text-on-primary-container transition-all cursor-pointer">
+<span class="material-symbols-outlined">expand_less</span>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto mt-unit-xl flex flex-col md:flex-row justify-between items-center gap-unit-md pt-unit-md border-t border-outline-variant/10">
+<div class="flex gap-unit-md">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">Notebook</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">public</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">video_library</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">chat</span>
+</div>
+<div class="relative w-full md:w-auto">
+<input class="bg-surface-container border-b-2 border-outline focus:border-primary outline-none px-unit-md py-unit-sm text-label-sm w-full md:w-80 font-label-sm placeholder:text-on-surface-variant/30" placeholder="JOIN THE NEWSLETTER" type="email"/>
+<button class="absolute right-0 top-0 h-full px-unit-md text-primary font-bold hover:translate-x-1 transition-transform">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

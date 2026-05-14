@@ -1,0 +1,7 @@
+patch.py
+stitch_ui/
+*.zip
+.vercel
+node_modules
+.DS_Store
+Thumbs.db

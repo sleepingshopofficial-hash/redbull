@@ -1,0 +1,47 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    background-color: #000;
+    overflow-x: hidden;
+}
+
+#scroll-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    /* We don't set CSS width/height, we control the canvas rendering resolution in JS to avoid stretching. */
+}
+
+#scroll-spacer {
+    /* Height controls how long the user has to scroll. 
+       800vh provides a nice, deliberate scrub speed. */
+    height: 800vh;
+    position: relative;
+    z-index: 2;
+}
+
+/* Extracted Styles */
+
+        
+        .glass-card {
+            background: rgba(18, 18, 20, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(179, 197, 255, 0.15);
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px -5px #0066FF;
+        }
+        .edge-light-bottom {
+            border-bottom: 1px solid rgba(0, 102, 255, 0.3);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.2), transparent);
+            background-size: 200% 100%;
+        }
+        .hud-border {
+            border-left: 2px solid #b3c5ff;
+            padding-left: 16px;
+        }
+    
